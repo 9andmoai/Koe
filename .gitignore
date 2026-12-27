@@ -1,0 +1,14 @@
+# このリポジトリは公開している。声の録音・話した記録・自分の辞書・モデル・作業メモは入れない
+.venv/
+__pycache__/
+*.pyc
+*.wav
+*.log
+*.gguf
+*.onnx
+*.safetensors
+history.jsonl
+dictionary*.csv
+config.toml
+work/
+old/

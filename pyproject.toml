@@ -1,0 +1,12 @@
+[project]
+name = "koe"
+version = "0.1.0"
+description = "自作の音声入力（Windows）"
+requires-python = "==3.12.*"
+dependencies = ["PySide6-Essentials>=6.8", "sounddevice>=0.5", "onnxruntime==1.32.0", "tokenizers==0.23.3"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
