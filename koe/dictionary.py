@@ -155,7 +155,8 @@ class Dictionary:
         for e in self._active(chosen):
             for w in e.confuse: options.setdefault(w, [w]).append(e.word)
             if e.confuse: options.setdefault(e.word, [e.word]).extend(e.confuse)
-        return [(a, b, now, list(dict.fromkeys(options[now]))) for a, b, now in _scan(text, [(w, w) for w in options])]
+        whole = {e.word for e in self._active(chosen)} - options.keys()   # 登録した長い語の一部は、迷う語とみなさない（「AI仙人」の「仙人」など）
+        return [(a, b, now, list(dict.fromkeys(options[now]))) for a, b, now in _scan(text, [(w, w) for w in [*options, *whole]]) if now in options]
 
     def replace(self, text, chosen=()):
         """決まった間違いを直す。(直した文, 働いた [間違い, 語]) を返す。"""

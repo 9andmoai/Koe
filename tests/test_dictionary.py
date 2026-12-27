@@ -53,6 +53,11 @@ def test_confusions(tmp_path):
     assert [h.word for h in d.hints()] == ["山田研"] and d.like() == {"ハナセル": "アプリ"}
 
 
+def test_part_of_a_longer_word(tmp_path):
+    d = make(tmp_path, ["仙人", "", "", "千人", "", "", 1, 1], ["AI仙人", "", "AI1000人", "", "", "", 1, 1], columns=COLUMNS)
+    t = d.replace("AI1000人と千人")[0]; assert t == "AI仙人と千人" and d.confusions(t) == [(5, 7, "千人", ["千人", "仙人"])]   # 直した「AI仙人」は、選び直さない
+
+
 class Fake:
     def __init__(self, want=None, wait=0): self.want, self.wait, self.asked = want, wait, []
     def score(self, text, a, b, words):
